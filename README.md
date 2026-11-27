@@ -1,0 +1,41 @@
+# EM Inverse Scattering (UNet-based)
+
+A deep-learning framework for electromagnetic inverse scattering: predicting the total field in the
+region of interest (ROI) and the current distribution from incident and scattered field data.
+
+## Models
+
+| File | Description |
+|---|---|
+| `field_synthesis_model.py` | Predicts the total field `E_tot` in the ROI from the incident field `E_inc` and far-field scattered field `E_s` |
+| `improved_current_prediction_model.py` | Predicts the current distribution from the in-domain scattered field (`E_s_domain = E_tot - E_inc`); sparsity loss + adaptive post-processing; improved U-Net; normalization consistent with the field-synthesis model for end-to-end integration |
+| `refinement_model.py` | Refinement stage for prediction quality |
+| `train_model.py` | Training pipeline for the field-synthesis model |
+| `train_current_prediction.py` | Training pipeline for the current-prediction model |
+| `train_refinement_model.py` | Training pipeline for the refinement model |
+
+## Data format
+
+- Far-field scattered field `E_s`: `(N_rec, N_inc)` → `E_s_real.npy`, `E_s_imag.npy`
+- Total field `E_tot_full`: `(2, 64, 64, N_inc)` → `E_tot_full_64x64.npy`
+- Incident field `E_inc`: `(4096, N_inc)` → `E_inc_real.npy`, `E_inc_imag.npy`
+
+Place datasets under `./data/` (training scripts resolve data directories relative to the repo root).
+
+## Requirements
+
+- Python 3.9+
+- PyTorch, NumPy, Matplotlib, tqdm
+- CUDA optional (CPU fallback supported)
+
+## Usage
+
+```bash
+python train_model.py               # field-synthesis model
+python train_current_prediction.py  # current-prediction model
+python train_refinement_model.py    # refinement model
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
