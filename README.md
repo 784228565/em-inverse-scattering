@@ -38,6 +38,11 @@ python train_current_prediction.py  # current-prediction model
 python train_refinement_model.py    # refinement model
 ```
 
+## Authors
+
+- **Junting Wu** ([@784228565](https://github.com/784228565))
+- **Luojia Wang**
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
