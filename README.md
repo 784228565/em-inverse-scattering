@@ -16,6 +16,12 @@ region of interest (ROI) and the current distribution from incident and scattere
 | `train_current_prediction.py` | Training pipeline for the current-prediction model |
 | `train_refinement_model.py` | Training pipeline for the refinement model |
 
+## Forward Solver
+
+| File | Description |
+|---|---|
+| `forward_models/mom.py` | GPU-accelerated 2D Method of Moments (MoM) forward solver: computes incident / scattered / total fields via the Hankel-function Green's function. Used for dataset generation (note: requires a `config.py` providing simulation parameters such as frequency, grid number, and sensor positions; depends on `cupy` for GPU acceleration) |
+
 ## Data format
 
 - Far-field scattered field `E_s`: `(N_rec, N_inc)` → `E_s_real.npy`, `E_s_imag.npy`
