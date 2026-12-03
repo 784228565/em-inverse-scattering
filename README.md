@@ -1,4 +1,6 @@
-# EM Inverse Scattering (UNet-based)
+# Single-Transmitter Electromagnetic Inverse Scattering based on Field Continuation and Local Inversion
+
+Official implementation of the paper *"Single-Transmitter Electromagnetic Inverse Scattering based on Field Continuation and Local Inversion"* (F2N-N2P Net).
 
 A deep-learning framework for electromagnetic inverse scattering: predicting the total field in the
 region of interest (ROI) and the current distribution from incident and scattered field data.
