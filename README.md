@@ -24,6 +24,14 @@ region of interest (ROI) and the current distribution from incident and scattere
 
 Place datasets under `./data/` (training scripts resolve data directories relative to the repo root).
 
+## Dataset
+
+The full training / testing dataset is hosted on Google Drive:
+
+https://drive.google.com/drive/folders/10K1Owegfrv0Gr1ox3DYQRbclVGfhVQ2K?usp=drive_link
+
+Download and place the files under `./data/` as described in the Data format section.
+
 ## Requirements
 
 - Python 3.9+
